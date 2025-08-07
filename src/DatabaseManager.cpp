@@ -20,6 +20,7 @@ DatabaseManager& DatabaseManager::instance() {
 bool DatabaseManager::connect() {
     if (!db.isOpen()) {
         if (!db.open()) {
+            qDebug()<<"Database is not opening\n";
             qDebug()<<db.lastError().text()<<"\n";
             qCritical() << "Failed to connect to database:" << db.lastError().text();
             return false;

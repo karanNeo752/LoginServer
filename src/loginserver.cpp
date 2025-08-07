@@ -55,7 +55,9 @@ void LoginServer::incomingConnection(qintptr socketDescriptor)
 LoginServer::LoginResponse LoginServer::checkLogin(const QString &userid, const QString &password)
 {
     LoginResponse res;
-
+    if (!DatabaseManager::instance().connect()) {
+        qDebug()<<"Database Error: Unable to connect to the database.";
+    }
     QSqlQuery query(DatabaseManager::instance().getDatabase());
     query.prepare("SELECT password, active_user, exp_date FROM users WHERE user_id = :userid");
     query.bindValue(":userid", userid);
