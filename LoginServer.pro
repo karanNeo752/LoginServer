@@ -1,4 +1,4 @@
-QT       += core gui
+QT       += core gui network sql
 
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
@@ -10,13 +10,15 @@ CONFIG += c++17
 
 SOURCES += \
     main.cpp \
-    loginserver.cpp
+    src/loginserver.cpp \
+    src/DatabaseManager.cpp \
+    src/qaesencryption.cpp \
 
 HEADERS += \
-    loginserver.h
-
-FORMS += \
-    loginserver.ui
+    src/loginserver.h \
+    src/cryptoKeys.h \
+    src/DatabaseManager.h \
+    src/qaesencryption.h \
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
